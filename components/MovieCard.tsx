@@ -47,16 +47,16 @@ export default function MovieCard({ movie, onEdit, onDelete }: MovieCardProps) {
             <circle cx="19" cy="12" r="1.8" />
           </svg>
         </summary>
-        <div className="absolute right-0 top-full mt-2 min-w-40 overflow-hidden rounded-xl border border-white/10 bg-zinc-950/95 p-1.5 shadow-2xl shadow-black/50 ring-1 ring-black/30 backdrop-blur-md">
+        <div className="absolute right-0 top-full mt-2 w-max overflow-hidden rounded-xl border border-white/10 bg-zinc-950/95 p-2 shadow-2xl shadow-black/50 ring-1 ring-black/30 backdrop-blur-md">
           <button
             type="button"
             onClick={() => onEdit(movie)}
-            className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm text-zinc-200 transition-colors hover:bg-zinc-800 hover:text-yellow-300 focus-visible:outline-2 focus-visible:outline-yellow-400"
+            className="flex w-full items-center gap-3 rounded-lg pl-3.5 pr-6 py-2.5 text-left text-[15px] leading-5 text-zinc-200 transition-colors hover:bg-zinc-800 hover:text-yellow-300 focus-visible:outline-2 focus-visible:outline-yellow-400"
           >
             <svg
               aria-hidden="true"
               viewBox="0 0 20 20"
-              className="size-4"
+              className="size-4.5"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.6"
@@ -67,17 +67,17 @@ export default function MovieCard({ movie, onEdit, onDelete }: MovieCardProps) {
                 d="m13.5 3.5 3 3M4 16l3.5-.8L16 6.7a2.1 2.1 0 0 0-3-3L4.5 12.2 4 16Z"
               />
             </svg>
-            <span>Edit movie</span>
+            <span>Edit</span>
           </button>
           <button
             type="button"
             onClick={() => onDelete(movie)}
-            className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm text-red-300 transition-colors hover:bg-red-950/70 hover:text-red-200 focus-visible:outline-2 focus-visible:outline-red-400"
+            className="flex w-full items-center gap-3 rounded-lg pl-3.5 pr-6 py-2.5 text-left text-[15px] leading-5 text-red-300 transition-colors hover:bg-red-950/70 hover:text-red-200 focus-visible:outline-2 focus-visible:outline-red-400"
           >
             <svg
               aria-hidden="true"
               viewBox="0 0 20 20"
-              className="size-4"
+              className="size-4.5"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.6"
@@ -88,7 +88,7 @@ export default function MovieCard({ movie, onEdit, onDelete }: MovieCardProps) {
                 d="M4 6h12M8 6V4h4v2m2 0-.7 10H6.7L6 6m2.5 3v4m3-4v4"
               />
             </svg>
-            <span>Delete movie</span>
+            <span>Delete</span>
           </button>
         </div>
       </details>
