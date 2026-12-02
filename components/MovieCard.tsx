@@ -35,7 +35,7 @@ export default function MovieCard({ movie, onEdit, onDelete }: MovieCardProps) {
         <summary
           aria-label={`Actions for ${movie.title}`}
           title="Movie actions"
-          className="flex size-10 cursor-pointer list-none items-center justify-center rounded-full bg-black/70 text-white shadow-lg ring-1 ring-white/20 backdrop-blur-sm transition hover:bg-black/90 hover:text-yellow-300 focus-visible:outline-2 focus-visible:outline-yellow-400 [&::-webkit-details-marker]:hidden"
+          className="flex size-10 cursor-pointer list-none items-center justify-center rounded-full bg-black/50 text-white shadow-lg ring-2 ring-white/20 backdrop-blur-sm transition hover:bg-black/70 hover:text-yellow-300 focus-visible:outline-2 focus-visible:outline-yellow-400 [&::-webkit-details-marker]:hidden"
         >
           <svg
             aria-hidden="true"
