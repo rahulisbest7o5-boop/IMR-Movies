@@ -35,32 +35,60 @@ export default function MovieCard({ movie, onEdit, onDelete }: MovieCardProps) {
         <summary
           aria-label={`Actions for ${movie.title}`}
           title="Movie actions"
-          className="flex size-10 cursor-pointer list-none items-center justify-center rounded-full bg-black/75 text-white shadow transition hover:bg-black focus-visible:outline-2 focus-visible:outline-yellow-400 [&::-webkit-details-marker]:hidden"
+          className="flex size-10 cursor-pointer list-none items-center justify-center rounded-full bg-black/70 text-white shadow-lg ring-1 ring-white/20 backdrop-blur-sm transition hover:bg-black/90 hover:text-yellow-300 focus-visible:outline-2 focus-visible:outline-yellow-400 [&::-webkit-details-marker]:hidden"
         >
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
             className="size-5 fill-current"
           >
-            <circle cx="12" cy="5" r="1.8" />
+            <circle cx="5" cy="12" r="1.8" />
             <circle cx="12" cy="12" r="1.8" />
-            <circle cx="12" cy="19" r="1.8" />
+            <circle cx="19" cy="12" r="1.8" />
           </svg>
         </summary>
-        <div className="absolute right-0 top-full mt-2 min-w-32 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950 p-1 shadow-xl">
+        <div className="absolute right-0 top-full mt-2 min-w-40 overflow-hidden rounded-xl border border-white/10 bg-zinc-950/95 p-1.5 shadow-2xl shadow-black/50 ring-1 ring-black/30 backdrop-blur-md">
           <button
             type="button"
             onClick={() => onEdit(movie)}
-            className="block w-full rounded-md px-3 py-2 text-left text-sm transition hover:bg-zinc-800 hover:text-yellow-400"
+            className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm text-zinc-200 transition-colors hover:bg-zinc-800 hover:text-yellow-300 focus-visible:outline-2 focus-visible:outline-yellow-400"
           >
-            Edit
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              className="size-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="m13.5 3.5 3 3M4 16l3.5-.8L16 6.7a2.1 2.1 0 0 0-3-3L4.5 12.2 4 16Z"
+              />
+            </svg>
+            <span>Edit movie</span>
           </button>
           <button
             type="button"
             onClick={() => onDelete(movie)}
-            className="block w-full rounded-md px-3 py-2 text-left text-sm text-red-300 transition hover:bg-red-950 hover:text-red-200"
+            className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm text-red-300 transition-colors hover:bg-red-950/70 hover:text-red-200 focus-visible:outline-2 focus-visible:outline-red-400"
           >
-            Delete
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              className="size-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M4 6h12M8 6V4h4v2m2 0-.7 10H6.7L6 6m2.5 3v4m3-4v4"
+              />
+            </svg>
+            <span>Delete movie</span>
           </button>
         </div>
       </details>
