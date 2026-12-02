@@ -4,9 +4,11 @@ import type { Movie } from "./MovieCard";
 
 interface MovieGridProps {
   movies: Movie[];
+  onEdit: (movie: Movie) => void;
+  onDelete: (movie: Movie) => void;
 }
 
-export default function MovieGrid({ movies }: MovieGridProps) {
+export default function MovieGrid({ movies, onEdit, onDelete }: MovieGridProps) {
   if (movies.length === 0) {
     return (
       <div className="py-20 text-center text-gray-400">
@@ -23,7 +25,12 @@ export default function MovieGrid({ movies }: MovieGridProps) {
                  xl:grid-cols-5"
     >
       {movies.map((movie) => (
-        <MovieCard key={movie.id} movie={movie} />
+        <MovieCard
+          key={movie.id}
+          movie={movie}
+          onEdit={onEdit}
+          onDelete={onDelete}
+        />
       ))}
     </div>
   );

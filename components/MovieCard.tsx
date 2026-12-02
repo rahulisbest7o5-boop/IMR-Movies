@@ -10,9 +10,11 @@ export interface Movie {
 
 interface MovieCardProps {
   movie: Movie;
+  onEdit: (movie: Movie) => void;
+  onDelete: (movie: Movie) => void;
 }
 
-export default function MovieCard({ movie }: MovieCardProps) {
+export default function MovieCard({ movie, onEdit, onDelete }: MovieCardProps) {
   return (
     <div
       className="group relative overflow-hidden
@@ -22,8 +24,49 @@ export default function MovieCard({ movie }: MovieCardProps) {
                  hover:border-yellow-400 hover:shadow-xl
                  hover:shadow-yellow-500/20"
     >
+      <details
+        className="absolute right-3 top-3 z-20"
+        onClick={(event) => {
+          if (event.target instanceof HTMLButtonElement) {
+            event.currentTarget.open = false;
+          }
+        }}
+      >
+        <summary
+          aria-label={`Actions for ${movie.title}`}
+          title="Movie actions"
+          className="flex size-10 cursor-pointer list-none items-center justify-center rounded-full bg-black/75 text-white shadow transition hover:bg-black focus-visible:outline-2 focus-visible:outline-yellow-400 [&::-webkit-details-marker]:hidden"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="size-5 fill-current"
+          >
+            <circle cx="12" cy="5" r="1.8" />
+            <circle cx="12" cy="12" r="1.8" />
+            <circle cx="12" cy="19" r="1.8" />
+          </svg>
+        </summary>
+        <div className="absolute right-0 top-full mt-2 min-w-32 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950 p-1 shadow-xl">
+          <button
+            type="button"
+            onClick={() => onEdit(movie)}
+            className="block w-full rounded-md px-3 py-2 text-left text-sm transition hover:bg-zinc-800 hover:text-yellow-400"
+          >
+            Edit
+          </button>
+          <button
+            type="button"
+            onClick={() => onDelete(movie)}
+            className="block w-full rounded-md px-3 py-2 text-left text-sm text-red-300 transition hover:bg-red-950 hover:text-red-200"
+          >
+            Delete
+          </button>
+        </div>
+      </details>
+
       {/* Movie poster */}
-      <div className="relative aspect-[2/3] overflow-hidden bg-zinc-800">
+      <div className="relative aspect-2/3 overflow-hidden bg-zinc-800">
         {movie.poster_url ? (
           <img
             src={movie.poster_url}
