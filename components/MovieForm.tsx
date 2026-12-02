@@ -38,7 +38,10 @@ export default function MovieForm({
       poster_url: posterUrl.trim() || null,
       rating: rating ? Number(rating) : null,
       actors: actors.trim()
-        ? actors.split(",").map((actor) => actor.trim()).filter(Boolean)
+        ? actors
+            .split(",")
+            .map((actor) => actor.trim())
+            .filter(Boolean)
         : null,
       genre: genre.trim() || null,
     });
@@ -80,7 +83,7 @@ export default function MovieForm({
           </label>
 
           <label>
-            <span className="text-sm text-gray-300">Release year</span>
+            <span className="text-sm text-gray-300">Release year *</span>
             <input
               type="number"
               min="1888"
@@ -124,7 +127,9 @@ export default function MovieForm({
           </label>
 
           <label>
-            <span className="text-sm text-gray-300">Actors (comma-separated)</span>
+            <span className="text-sm text-gray-300">
+              Actors (comma-separated) *
+            </span>
             <input
               value={actors}
               onChange={(event) => setActors(event.target.value)}
