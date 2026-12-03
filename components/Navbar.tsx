@@ -8,10 +8,13 @@
  * array with .map(), using the Next.js Link component so pages change without
  * a full reload, and it stays stuck to the top of the screen while scrolling.
  * Its output is a header with the IMR logo, links to Home and the Movies
- * section, and a Sign in button that leads to the login page.
+ * section and an Add movie button that opens the movie form on the home page.
  */
 
+"use client";
+
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 
 //  Navigation links 
 const navLinks = [
@@ -21,6 +24,18 @@ const navLinks = [
 
 //  Navbar 
 export default function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
+
+  function handleAddMovie() {
+    if (pathname === "/") {
+      window.dispatchEvent(new Event("imr:open-add-movie"));
+      return;
+    }
+
+    router.push("/?addMovie=1#movies");
+  }
+
   return (
       <header className="sticky top-0 z-40 border-b border-zinc-800 bg-black">
       <nav className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4 px-6 py-4">
@@ -29,7 +44,7 @@ export default function Navbar() {
           IMR<span className="text-white"> Movies</span>
         </Link>
 
-        {/* Page links and sign in button */}
+        {/* Page links and add movie button */}
         <div className="flex items-center gap-6">
           {navLinks.map((link) => (
             <Link
@@ -41,12 +56,13 @@ export default function Navbar() {
             </Link>
           ))}
 
-          <Link
-            href="/login"
+          <button
+            type="button"
+            onClick={handleAddMovie}
             className="rounded-lg bg-yellow-400 px-4 py-2 font-semibold text-black transition hover:bg-yellow-300"
           >
-            Sign in
-          </Link>
+            Add movie
+          </button>
         </div>
       </nav>
     </header>

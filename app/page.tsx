@@ -56,6 +56,23 @@ export default function Home() {
     return () => controller.abort();
   }, []);
 
+  useEffect(() => {
+    function openAddMovie() {
+      setMutationError("");
+      setEditingMovie(null);
+      setIsAddingMovie(true);
+    }
+
+    window.addEventListener("imr:open-add-movie", openAddMovie);
+
+    if (new URLSearchParams(window.location.search).get("addMovie") === "1") {
+      openAddMovie();
+      window.history.replaceState(null, "", "/#movies");
+    }
+
+    return () => window.removeEventListener("imr:open-add-movie", openAddMovie);
+  }, []);
+
   const query = search.trim().toLowerCase();
   const filteredMovies = movies.filter((movie) =>
     movie.title.toLowerCase().includes(query),
@@ -139,12 +156,6 @@ export default function Home() {
     setIsAddingMovie(false);
   }
 
-  function openAddForm() {
-    setMutationError("");
-    setEditingMovie(null);
-    setIsAddingMovie(true);
-  }
-
   function closeForm() {
     setEditingMovie(null);
     setIsAddingMovie(false);
@@ -181,13 +192,6 @@ export default function Home() {
 
           <div className="flex flex-col gap-3 sm:flex-row md:justify-self-end">
             <SearchBar search={search} onSearchChange={setSearch} />
-            <button
-              type="button"
-              onClick={openAddForm}
-              className="whitespace-nowrap rounded-lg bg-yellow-400 px-5 py-3 font-semibold text-black transition hover:bg-yellow-300"
-            >
-              Add movie
-            </button>
           </div>
         </div>
 
