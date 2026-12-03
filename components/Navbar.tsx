@@ -1,5 +1,14 @@
 /*
+ * File: components/Navbar.tsx
  * Author: Aman Kumar
+ * Date: December 3, 2026
+ * Description: Navbar is the static navigation bar shown at the top of every
+ * page of the IMR Movies portal. It takes no props and keeps no state, so it
+ * does not need "use client". It builds its page links from the navLinks
+ * array with .map(), using the Next.js Link component so pages change without
+ * a full reload, and it stays stuck to the top of the screen while scrolling.
+ * Its output is a header with the IMR logo, links to Home and the Movies
+ * section, and a Sign in button that leads to the login page.
  */
 
 import Link from "next/link";

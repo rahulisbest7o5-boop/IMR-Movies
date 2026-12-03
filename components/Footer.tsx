@@ -1,6 +1,13 @@
 /*
+ * File: components/Footer.tsx
  * Author: Aman Kumar
  * Date: December 3, 2026
+ * Description: Footer is the static footer shown at the bottom of every page
+ * of the IMR Movies portal. It takes no props and keeps no state, so it does
+ * not need "use client". It shows the company name and a short description,
+ * the company's contact details (address, phone and email) and quick links
+ * built from the footerLinks array with .map(). Its output is a footer with
+ * three columns on wide screens, one column on phones, and a copyright line.
  */
 
 import Link from "next/link";
