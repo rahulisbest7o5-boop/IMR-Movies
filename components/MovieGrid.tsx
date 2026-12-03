@@ -1,14 +1,21 @@
+/*
+ * Authors: Rahul Thakur (grid layout), Henry Nguyen (edit and delete props)
+ * Documentation: Aman Kumar
+ */
 
 import MovieCard from "./MovieCard";
 import type { Movie } from "./MovieCard";
 
+//  Props 
 interface MovieGridProps {
   movies: Movie[];
   onEdit: (movie: Movie) => void;
   onDelete: (movie: Movie) => void;
 }
 
+//  MovieGrid 
 export default function MovieGrid({ movies, onEdit, onDelete }: MovieGridProps) {
+  // ----- Empty list -----
   if (movies.length === 0) {
     return (
       <div className="py-20 text-center text-gray-400">
@@ -17,6 +24,7 @@ export default function MovieGrid({ movies, onEdit, onDelete }: MovieGridProps) 
     );
   }
 
+  //  Grid of movie cards 
   return (
     <div
       className="grid grid-cols-2 gap-6
