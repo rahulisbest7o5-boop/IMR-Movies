@@ -73,6 +73,23 @@ export default function Home() {
     return () => window.removeEventListener("imr:open-add-movie", openAddMovie);
   }, []);
 
+  useEffect(() => {
+    function openAddMovie() {
+      setMutationError("");
+      setEditingMovie(null);
+      setIsAddingMovie(true);
+    }
+
+    window.addEventListener("imr:open-add-movie", openAddMovie);
+
+    if (new URLSearchParams(window.location.search).get("addMovie") === "1") {
+      openAddMovie();
+      window.history.replaceState(null, "", "/#movies");
+    }
+
+    return () => window.removeEventListener("imr:open-add-movie", openAddMovie);
+  }, []);
+
   const query = search.trim().toLowerCase();
   const filteredMovies = movies.filter((movie) =>
     movie.title.toLowerCase().includes(query),

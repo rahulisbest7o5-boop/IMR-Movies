@@ -15,14 +15,24 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 
 export default function Navbar() {
   const { user, isAdmin, loading, signOut } = useAuth();
+  const pathname = usePathname();
   const router = useRouter();
   const [error, setError] = useState("");
+
+  function handleAddMovie() {
+    if (pathname === "/") {
+      window.dispatchEvent(new Event("imr:open-add-movie"));
+      return;
+    }
+
+    router.push("/?addMovie=1#movies");
+  }
 
   // Handle user sign out.
   async function handleSignOut() {
@@ -67,12 +77,13 @@ export default function Navbar() {
 
           {/* Admin Only: Add Movie */}
           {!loading && isAdmin && (
-            <Link
-              href="/#add-movie"
+            <button
+              type="button"
+              onClick={handleAddMovie}
               className="rounded-xl bg-[#FFC107] px-5 py-3 font-semibold text-black transition hover:bg-yellow-500"
             >
               + Add Movie
-            </Link>
+            </button>
           )}
 
           {/* Divider */}
